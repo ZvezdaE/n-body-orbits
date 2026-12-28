@@ -165,6 +165,7 @@ class three_body_calc:
         self._compute_acceleration()
         self._compute_velocity()
         self._compute_location()
+        self._update_bodies()
         
     
     def generate_bodies(self):
