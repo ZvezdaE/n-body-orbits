@@ -120,7 +120,7 @@ class Body():
 
 class three_body_calc:
 
-    def __init__(self, gravity:float = 6.67408e-11, steps:int = 1, time_step:float = 0.001, num_bodies:int = 3):
+    def __init__(self, gravity:float = 6.67408e-11, steps:int = 1, time_step:float = 0.001, num_bodies:int = 3, debug:bool = False):
         
         self.gravity = gravity
         self.steps = steps
@@ -128,6 +128,7 @@ class three_body_calc:
         self.num_bodies = num_bodies
         self.bodies = []
         self.adding_body = False
+        self.debug = debug
  
     def _single_body_calc(self, body_index:int) -> None:
         #acceleration = Point(0,0,0)
@@ -148,11 +149,16 @@ class three_body_calc:
     
     def _compute_acceleration(self) -> None:
 
+        if self.debug:
+            print("Running compute_acceleration")
         for body_index, _ in enumerate(self.bodies):
             for index, external_body in enumerate(self.bodies):
 
                 if index != body_index:
-                    r = np.sqrt((self.bodies[body_index].location - external_body.location)**2)
+                    if self.debug:
+                        print(f"Body Index acceleration: {self.bodies[body_index].acceleration}")
+                        print(f"external body acceleration: {self.bodies[index].acceleration}")
+                    r = self.bodies[body_index].distance(external_body) #  np.sqrt((self.bodies[body_index].location - external_body.location)**2)
                     mass_effect = self.gravity * external_body.mass / r**3
                     self.bodies[body_index].acceleration += (external_body.location - self.bodies[body_index].location) * mass_effect
     
@@ -176,9 +182,9 @@ class three_body_calc:
 
     def single_step(self) -> None:
 
-        self._compute_acceleration
-        self._compute_velocity
-        self._compute_location
+        self._compute_acceleration()
+        self._compute_velocity()
+        self._compute_location()
         
     
     def generate_bodies(self):
@@ -206,7 +212,7 @@ class three_body_calc:
         else:
             raise TypeError(f"Expected body but recived {type(body_detail).__name__}")
         
-    def get_bodies(self, body_index = None, print_bodies: bool = False) -> Body|list|None:
+    def get_bodies(self, body_index = None, print_bodies: bool = False) -> Body|list[Body]|None:
 
         if isinstance(body_index, int):
             if print_bodies:
