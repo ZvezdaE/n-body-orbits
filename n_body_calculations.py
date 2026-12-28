@@ -16,9 +16,9 @@ class Point():
         z (int): z coordinate of the point
     """
 
-    x: int = 0
-    y: int = 0
-    z: int = 0
+    x: float = 0
+    y: float = 0
+    z: float = 0
 
     def __repr__(self):
         return f"x: {self.x}, y: {self.y}, z: {self.z}"
@@ -51,13 +51,13 @@ class Point():
     def __hash__(self) -> int:
         return hash((self.x, self.y, self.z))
     
-    def __eq__(self, comp_point: "Point") -> bool:
-        try:
-            return (self.x, self.y, self.z) == (comp_point.x, comp_point.y, comp_point.z)
-        except TypeError:
-            print(f"Incorrect type used. Expected Point, received {type(comp_point).__name__}")
+    def __eq__(self, comp_point: object) -> bool:
+
+        if not isinstance(comp_point, "Point"):
+            return NotImplemented
+        return (self.x, self.y, self.z) == (comp_point.x, comp_point.y, comp_point.z)
     
-    def distance(self, comp_point: "Point") -> float:
+    def distance(self, comp_point: "Point") -> float|None:
         """Returns the diestance between the point and a second point in 3 Dimensional space."""
         try:
             return np.sqrt((self.x - comp_point.x)**2 + (self.y - comp_point.y)**2 + (self.z - comp_point.z)**2)
@@ -83,7 +83,7 @@ class Body():
         acceleration_history (list): the list of acceleration points.
         name (str): The identifying name of the object."""
     
-    def __init__(self, mass:float, location:Point, velocity:Point, name:str = None):
+    def __init__(self, mass:float, location:Point, velocity:Point, name:str = ""):
         """Initialises the body with mass, location, velocity and name."""
         self.mass = mass
         self.location = location
@@ -98,7 +98,7 @@ class Body():
 
         return f"Body: {self.name}\nMass: {self.mass}\nLocation: {self.location}\nVelocity: {self.velocity}\nAcceleration: {self.acceleration}"
 
-    def distance(self, other_body: "Body") -> float:
+    def distance(self, other_body: "Body") -> float|None:
         """calculate the distance between the current location of two bodies.
         
         Args: other_body (Body): The body that the distance between is to be calculated
@@ -110,7 +110,7 @@ class Body():
         try:
             return self.location.distance(other_body.location)
         except TypeError:
-            print(f"Incorrect type used. Expected Body, received {type(comp_point).__name__}")
+            print(f"Incorrect type used. Expected Body, received {type(other_body).__name__}")
 
     def update(self) -> None:
         """Update the location, velocity and acceleration history based on the current values"""
@@ -190,7 +190,8 @@ class three_body_calc:
         else:
             num_of_bodies = self.num_bodies
         for i in range(num_of_bodies):
-            TODO
+            # TODO: Add random generation of body starting values
+            i = 0
 
     def add_bodies(self, body_detail:Body|None = None, num_to_add: int = 0) -> None:
         
@@ -205,7 +206,7 @@ class three_body_calc:
         else:
             raise TypeError(f"Expected body but recived {type(body_detail).__name__}")
         
-    def get_bodies(self, body_index = None, print_bodies: bool = False) -> Body|None:
+    def get_bodies(self, body_index = None, print_bodies: bool = False) -> Body|list|None:
 
         if isinstance(body_index, int):
             if print_bodies:
