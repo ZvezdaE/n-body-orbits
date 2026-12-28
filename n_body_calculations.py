@@ -131,21 +131,13 @@ class three_body_calc:
         self.debug = debug
  
     def _single_body_calc(self, body_index:int) -> None:
-        #acceleration = Point(0,0,0)
+
         target_body = self.bodies[body_index]
         for index, external_body in enumerate(self.bodies):
             if index != body_index:
-                #r = (target_body.location.x - external_body.location.x)**2 + (target_body.location.y - external_body.location.y)**2 + (target_body.location.z - external_body.location.z)**2
                 r = self.bodies[body_index].distance(external_body)
-                #r = (self.bodies[body_index].location - external_body.location)**2
-                #r = np.sqrt(r)
                 tmp = self.gravity * external_body.mass / r**3
                 self.bodies[body_index].acceleration += (external_body.location - self.bodies[body_index].location) * tmp
-                #self.bodies[body_index].acceleration.x += tmp * (external_body.location.x - target_body.location.x)
-                #self.bodies[body_index].acceleration.y += tmp * (external_body.location.y - target_body.location.y)
-                #self.bodies[body_index].acceleration.z += tmp * (external_body.location.z - target_body.location.z)
-
-        #return acceleration
     
     def _compute_acceleration(self) -> None:
 
@@ -158,7 +150,7 @@ class three_body_calc:
                     if self.debug:
                         print(f"Body Index acceleration: {self.bodies[body_index].acceleration}")
                         print(f"external body acceleration: {self.bodies[index].acceleration}")
-                    r = self.bodies[body_index].distance(external_body) #  np.sqrt((self.bodies[body_index].location - external_body.location)**2)
+                    r = self.bodies[body_index].distance(external_body)
                     mass_effect = self.gravity * external_body.mass / r**3
                     self.bodies[body_index].acceleration += (external_body.location - self.bodies[body_index].location) * mass_effect
     
@@ -166,9 +158,6 @@ class three_body_calc:
         
         for body_index, _ in enumerate(self.bodies):
             self.bodies[body_index].velocity += self.bodies[body_index].acceleration * self.timestep
-            #self.bodies[body_index].velocity.y += self.bodies[body_index].acceleration.x * self.timestep
-            #self.bodies[body_index].velocity.y += self.bodies[body_index].acceleration.x * self.timestep
-            #self.bodies[body_index].velocity.y += self.bodies[body_index].acceleration.x * self.timestep
 
     def _compute_location(self) -> None:
 
