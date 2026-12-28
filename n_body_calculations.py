@@ -160,13 +160,16 @@ class three_body_calc:
         for body_index, _ in enumerate(self.bodies):
             self.bodies[body_index].update()
 
+    def set_steps(self, steps:int) -> None:
+        
+        self.steps = steps
+
     def single_step(self) -> None:
 
         self._compute_acceleration()
         self._compute_velocity()
         self._compute_location()
-        self._update_bodies()
-        
+        self._update_bodies()        
     
     def generate_bodies(self):
         """Randomly generates each body for the n bodys that have been specified
@@ -207,3 +210,8 @@ class three_body_calc:
                     print("")
             else:
                 return self.bodies
+
+    def run_simulation(self) -> None:
+
+        for _ in range(self.steps):
+            self.single_step()
