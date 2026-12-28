@@ -129,15 +129,6 @@ class three_body_calc:
         self.bodies = []
         self.adding_body = False
         self.debug = debug
- 
-    def _single_body_calc(self, body_index:int) -> None:
-
-        target_body = self.bodies[body_index]
-        for index, external_body in enumerate(self.bodies):
-            if index != body_index:
-                r = self.bodies[body_index].distance(external_body)
-                tmp = self.gravity * external_body.mass / r**3
-                self.bodies[body_index].acceleration += (external_body.location - self.bodies[body_index].location) * tmp
     
     def _compute_acceleration(self) -> None:
 
