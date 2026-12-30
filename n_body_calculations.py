@@ -120,7 +120,7 @@ class Body():
 
 class three_body_calc:
 
-    def __init__(self, gravity:float = 6.67408e-11, steps:int = 1, time_step:float = 0.001, num_bodies:int = 3, debug:bool = False):
+    def __init__(self, gravity:float = 6.67408e-11, steps:int = 1, time_step:float = 0.001, num_bodies:int = 0, debug:bool = False):
         
         self.gravity = gravity
         self.steps = steps
@@ -129,15 +129,6 @@ class three_body_calc:
         self.bodies = []
         self.adding_body = False
         self.debug = debug
- 
-    def _single_body_calc(self, body_index:int) -> None:
-
-        target_body = self.bodies[body_index]
-        for index, external_body in enumerate(self.bodies):
-            if index != body_index:
-                r = self.bodies[body_index].distance(external_body)
-                tmp = self.gravity * external_body.mass / r**3
-                self.bodies[body_index].acceleration += (external_body.location - self.bodies[body_index].location) * tmp
     
     def _compute_acceleration(self) -> None:
 
@@ -169,12 +160,24 @@ class three_body_calc:
         for body_index, _ in enumerate(self.bodies):
             self.bodies[body_index].update()
 
+    def set_steps(self, steps:int) -> None:
+        
+        self.steps = steps
+
+    def get_steps(self) -> int:
+
+        return self.steps
+
+    def get_num_bodies(self) -> int:
+
+        return self.num_bodies
+
     def single_step(self) -> None:
 
         self._compute_acceleration()
         self._compute_velocity()
         self._compute_location()
-        
+        self._update_bodies()        
     
     def generate_bodies(self):
         """Randomly generates each body for the n bodys that have been specified
@@ -215,3 +218,8 @@ class three_body_calc:
                     print("")
             else:
                 return self.bodies
+
+    def run_simulation(self) -> None:
+
+        for _ in range(self.steps):
+            self.single_step()
