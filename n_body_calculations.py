@@ -120,7 +120,7 @@ class Body():
 
 class three_body_calc:
 
-    def __init__(self, gravity:float = 6.67408e-11, steps:int = 1, time_step:float = 0.001, num_bodies:int = 3, debug:bool = False):
+    def __init__(self, gravity:float = 6.67408e-11, steps:int = 1, time_step:float = 0.001, num_bodies:int = 0, debug:bool = False):
         
         self.gravity = gravity
         self.steps = steps
@@ -163,6 +163,14 @@ class three_body_calc:
     def set_steps(self, steps:int) -> None:
         
         self.steps = steps
+
+    def get_steps(self) -> int:
+
+        return self.steps
+
+    def get_num_bodies(self) -> int:
+
+        return self.num_bodies
 
     def single_step(self) -> None:
 
